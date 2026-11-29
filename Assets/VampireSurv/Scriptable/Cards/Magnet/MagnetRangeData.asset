@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a77625d02e55d3478337adccee1380a, type: 3}
+  m_Name: MagnetRangeData
+  m_EditorClassIdentifier: Assembly-CSharp::MagnetRangeData
+  title: Magnet Range Booster
+  description: Increases Magnet's Maximum Range
+  icon: {fileID: 4877825377717948546, guid: ca7cec46374e1c84d88a6ab8e1f7f55a, type: 3}
+  backgroundColor: {r: 0.6039216, g: 0.6745098, b: 0.7647059, a: 1}
+  textColor: {r: 0, g: 0, b: 0, a: 1}
+  category: 5
+  upgradeValue: 5
+  rarity: Common
+  intRarity: 75
+  range: 10.625
+  collectedCount: 0

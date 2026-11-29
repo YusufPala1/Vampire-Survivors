@@ -1,0 +1,4 @@
+repository "Vampire Survivors/Vampire Survivors@18968256218232@cloud"
+  path "/"
+    br "/main"
+    co "/main"

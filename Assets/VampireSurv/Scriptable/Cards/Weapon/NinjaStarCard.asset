@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c5e173b5b371a8468413c1b90b84b3d, type: 3}
+  m_Name: NinjaStarCard
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponCardData
+  title: Ninja Star
+  description: 'Turns Around the Character
+
+    <color=red>Damage : 10</color>'
+  icon: {fileID: 8914543616964178082, guid: 2161016db6b16244389e3c19293eb3b9, type: 3}
+  backgroundColor: {r: 0.4408152, g: 0.735849, b: 0.7219323, a: 1}
+  textColor: {r: 0, g: 0, b: 0, a: 0}
+  weaponType: 1
+  IsUnlocked: 1
+  currentEquipedCount: 1
+  MaxEquipableCount: 6
+  damage: 10
