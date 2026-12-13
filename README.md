@@ -8,7 +8,7 @@ upgrade card system.
 ## Gameplay & Core Mechanics
 * **Auto-Attack & Multi-Weapon Arsenal:** Continuous directional firing
   paired with unlockable weapons including orbital `Ninja Star` blades and
-  periodic `Laser Gun` beams.
+  periodic `Laser Gun` & `Bomb Thrower` beams.
 * **Card-Based Level-Up & Rarity System:** Collecting XP gems triggers a
   level-up draft presenting randomized upgrade cards across rarity tiers
   (stat boosts, cooldown reduction, magnet range, movement speed, healing,
