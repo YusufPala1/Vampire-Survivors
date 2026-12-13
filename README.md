@@ -1,65 +1,65 @@
-# VampireSurvivors
+# VampireSurv
 
-Ayrıştırılmış **Manager–Element mimarisi**, **Tek Sorumluluk (Single-Responsibility)**
-prensibine dayalı nesne bileşenleri ve **ScriptableObject tabanlı** kart
-yükseltme sistemi ile **Unity (C#)** üzerinde geliştirilmiş 2D üstten
-görünümlü **Roguelike Hayatta Kalma** oyunu.
+A 2D top-down **Roguelike Survival** prototype built in **Unity (C#)**,
+engineered with a decoupled **Manager–Element architecture**,
+**Single-Responsibility** entity components, and a **ScriptableObject-driven**
+upgrade card system.
 
-## Oynanış ve Temel Mekanikler
-* **Otomatik Saldırı ve Çoklu Silah Sistemi:** Yönlü otomatik ateşleme
-  mekaniğinin yanı sıra karakter etrafında dönen `Ninja Star` bıçakları
-  ve periyodik ateşlenen `Laser Gun` gibi açılabilir silahlar.
-* **Kart Tabanlı Seviye Atlama ve Nadirlik Sistemi:** XP kristalleri
-  toplandığında farklı nadirlik seviyelerinde rastgele yükseltme kartları
-  (bekleme süresi azaltma, mıknatıs menzili, hareket hızı, can yenileme
-  ve yeni silahlar) sunan seviye atlama ekranı.
-* **Anlık Karakter İstatistikleri (`HERO STATS`):** Seviye, maksimum can,
-  silah hasarları, bekleme süreleri, mıknatıs menzili ve öldürme sayısını
-  canlı gösteren istatistik paneli.
-* **Düşman Dalgaları, Boss'lar ve Kırılabilir Nesneler:** Artan zorlukta
-  düşman dalgaları (`CEnemy`, `TEnemy`, `TBoss`) ve kırıldığında can
-  küreleri düşüren sandıklar (`Box` / `Chest`).
+## Gameplay & Core Mechanics
+* **Auto-Attack & Multi-Weapon Arsenal:** Continuous directional firing
+  paired with unlockable weapons including orbital `Ninja Star` blades and
+  periodic `Laser Gun` beams.
+* **Card-Based Level-Up & Rarity System:** Collecting XP gems triggers a
+  level-up draft presenting randomized upgrade cards across rarity tiers
+  (stat boosts, cooldown reduction, magnet range, movement speed, healing,
+  and new weapons).
+* **Live Hero Stats Tracking:** Real-time `HERO STATS` inspector displaying
+  player level, max health, weapon damage/cooldown metrics, magnet range,
+  speed, and kill count.
+* **Waves, Bosses & Destructibles:** Escalating enemy waves (`CEnemy`,
+  `TEnemy`, `TBoss`) alongside breakable crates (`Box` / `Chest`) that
+  drop health pickups.
 
-## Yazılım Mimarisi
-Kod tabanı monolitik yapılardan kaçınmak için **merkezi sistem yöneticileri**,
-**modüler nesne bileşenleri** ve **polimorfik ScriptableObject** yapısını
-birleştirir:
+## Software Architecture
+The codebase avoids monolithic scripts by combining **centralized system
+managers**, **modular entity components**, and **polymorphic ScriptableObjects**:
 
-* **Managers ve Spawner'lar (Sistem Katmanı):**
-  * `GetInfoManager` ve `GarbageManager`: Sistemler arası veri sorgularını
-    merkezileştirir ve sahnedeki artık nesnelerin temizliğini yönetir.
-  * `XPManager`: Tecrübe puanı ilerleyişini, mıknatıs çekim alanını ve
-    seviye atlama tetikleyicilerini kontrol eder.
-  * **Özelleşmiş Spawner'lar:** `EnemySpawner`, `BossSpawner`,
-    `ChestSpawner`, `XpSpawner`, `HealthSpawner` ve `MagnetSpawner`
-    üretim zamanlamalarını izole şekilde yönetir.
-  * **UI Kontrolcüleri:** `LevelUpPanel`, `CardUI`, `CardScript`,
-    `PlayerStats` ve `HealthBar` bileşenleri arayüzü olay tabanlı
-    günceller.
-* **Elements (Modüler Nesne Katmanı):**
-  * **Oyuncu Bileşenleri:** Tek sorumluluk ilkesiyle ayrıştırılmış
-    scriptler (`PlayerMovement`, `PlayerDirection`, `Fire`,
-    `PlayerHealth`, `PlayerXP`, `CollectXp`).
-  * **Düşman, Mermi ve Dünya Nesneleri:** Düşman yapay zekası/hasar
-    bileşenleri, `Bullet`, `NinjaStar`, `LaserGun` (`EffectController`)
-    ve kırılabilir nesne scriptleri.
-* **Veri Odaklı Tasarım (ScriptableObjects):**
-  * **Polimorfik Kart Hiyerarşisi:** `BaseCardData` sınıfından türeyen
-    `BoostCardData` ve `WeaponCardData` yapıları sayesinde çekirdek kod
-    değiştirilmeden yeni kartlar ve silahlar eklenebilir.
-  * **Varlık Veri Varlıkları:** Düşman, Oyuncu, Kırılabilir Nesne ve XP
-    kademeleri (`SmallXp`, `MediumXp`, `HugeXp`) için ayrı veri dosyaları.
+* **Managers & Spawners (System Layer):**
+  * `GetInfoManager` & `GarbageManager`: Centralizes cross-system state
+    queries and manages runtime object/drop cleanup.
+  * `XPManager`: Controls experience progression, magnetic gem attraction,
+    and level-up triggers.
+  * **Dedicated Spawners:** `EnemySpawner`, `BossSpawner`, `ChestSpawner`,
+    `XpSpawner`, `HealthSpawner`, and `MagnetSpawner` isolate spawn timing
+    and wave scaling.
+  * **UI Controllers:** `LevelUpPanel`, `CardUI`, `CardScript`,
+    `PlayerStats`, and `HealthBar` synchronize HUD and card drafts via
+    event-driven updates.
+* **Elements (Modular Entity Layer):**
+  * **Player Composition:** Split into single-responsibility scripts
+    (`PlayerMovement`, `PlayerDirection`, `Fire`, `PlayerHealth`,
+    `PlayerXP`, `CollectXp`).
+  * **Enemies, Projectiles & World Objects:** Self-contained prefab
+    components for enemy AI/combat/health, `Bullet`, `NinjaStar`,
+    `LaserGun` (`EffectController`), and destructible drops.
+* **Data-Driven Design (ScriptableObjects):**
+  * **Polymorphic Card Hierarchy:** `BaseCardData` extended by
+    `BoostCardData` and `WeaponCardData` allows adding new upgrades,
+    rarities, and weapons without modifying core UI or gameplay code.
+  * **Entity Config Assets:** Separate ScriptableObject definitions for
+    Enemies, Player stats, Destructibles, and XP tiers (`SmallXp`,
+    `MediumXp`, `HugeXp`).
 
-## Proje Yapısı
+## Project Structure
 ```text
 Assets/VampireSurv/
-├── Prefabs/            # Kart, Düşman, Mermi, XP ve Drop prefab'ları
-├── Scriptable/         # ScriptableObject varlıkları (Cards, Enemy, Player, XP)
+├── Prefabs/            # Modular Card, Enemy, Projectile, XP & Drop prefabs
+├── Scriptable/         # ScriptableObject assets (Cards, Enemy, Player, XP)
 └── Scripts/
-    ├── Camera/         # Kamera takibi ve kadraj kontrolü
-    ├── Destroyable/    # Kırılabilir kutular ve düşen eşya mantığı
-    ├── Enemy/          # Modüler düşman hareketi, saldırı ve can yönetimi
-    ├── GameManagement/ # GetInfoManager, GarbageManager ve Spawner'lar
+    ├── Camera/         # Camera tracking and framing
+    ├── Destroyable/    # Breakable boxes and collectible drop logic
+    ├── Enemy/          # Modular enemy movement, combat & health
+    ├── GameManagement/ # GetInfoManager, GarbageManager & Spawners/
     ├── Helpers/        # ClickDetector, SceneHelper
     ├── Player/         # Movement, Direction, Fire, Health, XP, CollectXp
     ├── Projectile/     # Bullet, NinjaStar, LaserGun/
